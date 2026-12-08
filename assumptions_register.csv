@@ -1,0 +1,41 @@
+category,parameter,value,status,source_or_note
+Policy,Nuclear target,100 GW by 2047,Sourced,SHANTI Act 2025 / Nuclear Energy Mission
+Policy,Nuclear Energy Mission outlay,Rs 20000 cr,Sourced,SHANTI Bill summary
+Policy,Operator liability tiers,Rs 100 cr to Rs 3000 cr,Sourced,SHANTI Act as summarised in published legal commentary; not used in the calculations
+Policy,Fusion covered by SHANTI Act,Unknown,Not verified,The model does not rely on it; read the Act's definitions before relying on it
+Macro,USD/INR,95.5,Sourced,PTI / HDFC Sky closing rate on 25-Aug-2026 (95.46)
+Macro,Inflation,4.5%,Benchmarked,RBI inflation target band; all figures are constant-2026 INR
+Macro,Nominal cost of debt,9.0%,Benchmarked,RBI repo rate plus a typical infrastructure lending spread
+Macro,Real cost of debt,about 4.3%,Derived,(1 + 9%) / (1 + 4.5%) - 1
+Macro,Corporate tax,25.17%,Sourced,Income Tax Act Section 115BAA rate incl. surcharge and cess
+Cost,First-plant capex,8500 USD/kW,Benchmarked,Set with reference to published fusion cost studies (ITER / UKAEA STEP / Fusion Industry Association); no commercial plant cost exists yet
+Cost,Learning rate,12% per doubling of cumulative capacity,Assumed,Tested from 5% to 20% in data/learning_rate_sensitivity.csv
+Cost,Site / EPC cost factor,0.95 to 1.08 per plant,Assumed,Random draw per plant (seed 42) to reflect site differences
+Cost,Construction period,6 to 8 years,Assumed,8 years for the first plant falling to 6 years
+Cost,Opex,2.5% of capex per year,Assumed,Includes blanket and tritium handling
+Cost,Interest during construction,Debt rate x half the construction period,Assumed,Standard approximation for evenly drawn construction loans
+Finance,Gearing,65%,Assumed,Typical infrastructure project finance
+Finance,Debt tenor,18 years,Assumed,Typical long-tenor infrastructure loan; shorter than the 30-year plant life
+Finance,Foreign-currency share of debt (ECB),22%,Assumed,Drives the FX sensitivity; actual ECB limits follow RBI rules
+Finance,DSCR covenant,1.30x,Assumed,Typical lender covenant for infrastructure loans
+Finance,Depreciation,25 years straight line,Assumed,Applied to capex plus IDC
+Finance,Capital stack,"Bank debt 24.7%, ECB 14.3%, green bonds 13.0%, multilateral 13.0%, sponsor equity 24.5%, PE / climate VC 10.5%",Assumed,Illustrative split of 65% debt and 35% equity
+Revenue,Tariff (real),11.5 INR/kWh,Assumed,Firm clean-power premium; varied -10% / +5% across scenarios and in the Monte Carlo
+Revenue,Capacity factor,78% for the first plant rising 1.2 points per plant (capped at 95%),Assumed,Reflects operating experience across the fleet
+Revenue,Ramp-up,80% in year 1 and 90% in year 2,Assumed,DSCR is tested in year 1 (the hardest year)
+Revenue,Plant life,30 years,Assumed,Operating life used for IRR
+Scenarios,Conservative,"Capex +20%, tariff -10%, capacity factor -5 points, 3-year delay",Assumed,
+Scenarios,Base,No changes,Assumed,
+Scenarios,Accelerated,"Capex -15%, tariff +5%, capacity factor +3 points, 2 years earlier",Assumed,
+Risk,Risk weights,"Technology 28%, regulatory 17%, fuel 15%, construction 15%, offtake 15%, grid 10%",Assumed,Same in every scenario so the average risk score does not change by scenario
+Risk,Technology / regulatory / fuel / construction scores,0-100 per plant,Illustrative,Fall as more plants are built; small random variation (seed 42)
+Risk,Offtake and grid scores by state,0-100 per state,Illustrative,Replace with Ministry of Power DISCOM integrated ratings
+Monte Carlo,Draws,5000 per plant per scenario,Assumed,Random seed 42 so every run gives identical results
+Monte Carlo,Spreads,"Capex 20% (log-normal), tariff about 10%, capacity factor 7%, delay 0-6 years",Assumed,A common factor links capex overruns with delay and tariff shocks; capacity factor varies independently
+Status,Bankable,DSCR >= 1.30x and P(DSCR >= 1.30x) >= 70%,Assumed,
+Status,Marginal,DSCR >= 1.15x or P(DSCR >= 1.30x) >= 40%,Assumed,Otherwise Not Bankable
+Policy levers,Viability-gap funding,20% or 30% of capex,Hypothetical,No fusion-specific support exists today
+Policy levers,Concessional debt,6.5% nominal,Hypothetical,No fusion-specific support exists today
+FX,Rupee depreciation cases,+10% and +20%,Assumed,Applied to the foreign-currency share of debt service
+FX,Hedging cost,3% of the foreign-currency share,Assumed,
+Pipeline,Sites,10 NPCIL sites,Illustrative,Real locations; plants are modelled and not announced
